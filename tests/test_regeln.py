@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Prüfregeln: der saubere Katalog hat 0 Befunde, das Fehlerbeispiel genau die fünf eingebauten."""
 import copy
 import unittest

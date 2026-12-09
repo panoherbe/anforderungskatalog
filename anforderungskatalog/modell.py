@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Katalog laden und Hilfsfunktionen für Glossar-Markierungen und Rückverfolgbarkeit.
 
 Der Katalog bleibt bewusst ein Wörterbuch aus der YAML-Datei: Die Prüfregeln sollen auch fehlerhafte Einträge

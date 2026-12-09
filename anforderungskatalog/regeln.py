@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Automatische Prüfregeln für einen Anforderungskatalog.
 
 Angelehnt an die Qualitätsmerkmale guter Anforderungen in ISO/IEC/IEEE 29148 (eindeutig, vollständig, prüfbar,

@@ -20,22 +20,22 @@ Gemessen am 09.12.2026 ([Messprotokoll](ergebnisse/2026-12-09/messprotokoll.md))
 | Was Sie brauchen | läuft hier schon |
 |---|---|
 | Anforderungen einheitlich und prüfbar formuliert | jede Anforderung als Satz nach Schablone („Das System muss …“), mit Priorität Muss/Soll/Kann, Begründung und Akzeptanzkriterium Gegeben–Wenn–Dann; nicht-funktionale mit Messgröße (etwa „≤ 2 s für 95 % der Suchen“) |
-| Fehler finden, bevor sie teuer werden | 11 automatische Prüfregeln, angelehnt an ISO/IEC/IEEE 29148: doppelte Kennung, fehlende Quelle, vage Wörter wie „schnell“ ohne Maß, Begriff nicht im Glossar, ungültige Querverweise, Lücken in der Rückverfolgbarkeit … ([alle Regeln](#die-11-prüfregeln)) |
+| Fehler finden, bevor sie teuer werden | 11 automatische Prüfregeln, angelehnt an die internationale Norm für Anforderungen: doppelte Kennung, fehlende Quelle, vage Wörter wie „schnell“ ohne Maß, Begriff nicht im Glossar, ungültige Querverweise, Lücken in der Rückverfolgbarkeit … ([alle Regeln](#die-11-prüfregeln)) |
 | Die Prüfung findet, was sie finden soll | Fehlerbeispiel mit 5 eingebauten Fehlern: 5 Befunde, alle richtig, keiner zu viel ([Prüfprotokoll](muster/pruefprotokoll.md), 09.12.2026) |
 | Rückverfolgbarkeit ohne Lücke | Matrix Anforderung × Fachprozess mit Quelle und Zahl der Kriterien; ein Fachprozess ohne Anforderung erscheint rot als Lücke |
 | Änderungen nach der Freigabe sauber steuern | der [Änderungsantrag](muster/aenderungsantrag.md) berechnet die betroffenen Anforderungen aus der Rückverfolgbarkeit: im Beispiel 5 betroffen, 2 davon schon freigegeben und neu freizugeben |
-| Übergabe in Ihr Anforderungswerkzeug | ReqIF 1.2 mit 30 von 30 Anforderungen, Abhängigkeiten als Beziehungen, 0 Strukturfehler; CSV mit 30 Zeilen für Excel oder ein Ticketwerkzeug (09.12.2026) |
+| Übergabe in Ihr Anforderungswerkzeug | ReqIF 1.2 (das Austauschformat, das Anforderungswerkzeuge einlesen) mit 30 von 30 Anforderungen, Abhängigkeiten als Beziehungen, 0 Strukturfehler; CSV mit 30 Zeilen für Excel oder ein Ticketwerkzeug (09.12.2026) |
 | Berichte für Fachbereich und Lenkungskreis | aus denselben Daten: [Statusbericht](muster/statusbericht.md) mit Fortschritt je Teilsystem, Risiken (Wahrscheinlichkeit × Auswirkung) und Entscheidungsbedarf, [Prüfprotokoll](muster/pruefprotokoll.md), [Änderungsantrag](muster/aenderungsantrag.md) |
-| Barrierearmer Bericht | eine HTML-Datei ohne Nachladen aus dem Netz, saubere Überschriftenfolge, Tabellen mit Kopfzellen, Bedeutung nie nur über Farbe; kleinster Farbkontrast 5,8 : 1 (nachgerechnet, gefordert 4,5 : 1) |
-| Geprüfte Qualität | 28 automatische Tests grün, 0,14 s (09.12.2026, [Testausgabe](ergebnisse/2026-12-09/tests.txt)) |
-| Offen und übergabefähig | Quellcode unter AGPL-3.0, Python, Daten als lesbare YAML-Dateien, Dokumentation auf Deutsch |
+| Barrierearmer Bericht | eine HTML-Datei ohne Nachladen aus dem Netz, saubere Überschriftenfolge, Tabellen mit Kopfzellen, Bedeutung nie nur über Farbe; kleinster Farbkontrast 5,8 : 1 (nachgerechnet aus den Farben in `bericht_html.py`, #1e6b35 auf #e8f4ec, gefordert 4,5 : 1) |
+| Geprüfte Qualität | 28 automatische Tests grün, Tests allein 0,14 s (09.12.2026, [Testausgabe](ergebnisse/2026-12-09/tests.txt)) |
+| Offen und übergabefähig | Quellcode unter AGPL-3.0-only, Python, Daten als lesbare YAML-Dateien, Dokumentation auf Deutsch |
 
 ## In zwei Minuten selbst prüfen
 
 1. **Lesen, was herauskommt:** das [Prüfprotokoll des Fehlerbeispiels](muster/pruefprotokoll.md), der
    [Statusbericht](muster/statusbericht.md) und der [Änderungsantrag](muster/aenderungsantrag.md). Den HTML-Bericht
    ([Beispielkatalog](ergebnisse/2026-12-09/bericht.html), [Fehlerbeispiel](ergebnisse/2026-12-09/mit_fehlern/bericht.html))
-   herunterladen und im Browser öffnen.
+   herunterladen (auf GitHub „Download raw file“) und im Browser öffnen.
 2. **Selbst laufen lassen** (Python 3.12 oder neuer):
    ```bash
    git clone https://github.com/panoherbe/anforderungskatalog.git
@@ -45,7 +45,7 @@ Gemessen am 09.12.2026 ([Messprotokoll](ergebnisse/2026-12-09/messprotokoll.md))
    ```
    Das führt die Tests aus, prüft beide Kataloge, schreibt CSV, ReqIF, Bericht und Muster nach
    `ergebnisse/<Datum>/` und zeigt das Messprotokoll.
-3. **Selbst einen Fehler einbauen:** in `katalog/katalog.yaml` bei einer Anforderung ein „schnell“ in den Text
+3. **Selbst einen Fehler einbauen:** in `katalog/katalog.yaml` bei einer funktionalen Anforderung, etwa GV-001, ein „schnell“ in den Text
    schreiben, dann `python3 -m anforderungskatalog pruefen katalog/katalog.yaml`. Die Prüfung meldet die Stelle.
 
 ## So sieht es aus
@@ -72,7 +72,7 @@ Ein Prototyp, gebaut, um zu zeigen, wie Anforderungen nachvollziehbar erhoben, g
 
 ## Lizenz
 
-AGPL-3.0-only ([LICENSE](LICENSE)). Auftraggeber erhalten im Auftrag die vertraglich vereinbarte Lizenz.
+AGPL-3.0-only ([LICENSE](LICENSE)) ab Commit `7c7b63d`; die drei Commits davor nannten in `pyproject.toml` noch „AGPL-3.0-or-later“. Auftraggeber erhalten im Auftrag die vertraglich vereinbarte Lizenz.
 
 ## Kontakt
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """CSV-Export für Excel und Ticketwerkzeuge: Semikolon, UTF-8 mit BOM (Excel erkennt so die Umlaute)."""
 from __future__ import annotations
 

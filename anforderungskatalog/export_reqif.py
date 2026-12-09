@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """ReqIF-Export (OMG Requirements Interchange Format 1.2, Namensraum 20110401) und eine Strukturprüfung.
 
 Aufbau: REQ-IF > THE-HEADER > REQ-IF-HEADER und CORE-CONTENT > REQ-IF-CONTENT mit DATATYPES, SPEC-TYPES,

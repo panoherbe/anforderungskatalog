@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Exporte und Dokumente: CSV und ReqIF enthalten alle Anforderungen, ReqIF ist wohlgeformt und referenziell
 stimmig, Bericht und Muster entstehen aus denselben Daten."""
 import csv

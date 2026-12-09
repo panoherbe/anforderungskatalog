@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Befehle: alles, pruefen, export, bericht.
 
     python -m anforderungskatalog alles                 # Tests, Prüfung, Exporte, Bericht, Muster → ergebnisse/<Datum>/

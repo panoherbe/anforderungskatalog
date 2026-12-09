@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """HTML-Bericht in einer Datei, ohne externe Abhängigkeiten.
 
 Barrierearm: Sprache „de“, eine h1, darunter h2/h3 ohne Sprünge, Tabellen mit caption und th/scope, Kontrast

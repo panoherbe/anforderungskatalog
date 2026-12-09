@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Markdown-Dokumente aus denselben Daten: Prüfprotokoll, Statusbericht, Änderungsantrag."""
 from __future__ import annotations
 
