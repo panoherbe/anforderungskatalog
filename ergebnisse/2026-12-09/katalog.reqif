@@ -1,0 +1,2081 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<REQ-IF xmlns="http://www.omg.org/spec/ReqIF/20110401/reqif.xsd">
+  <THE-HEADER>
+    <REQ-IF-HEADER IDENTIFIER="KOPF-anforderungskatalog">
+      <COMMENT>Erfundenes Beispiel. Verfahren, Workshops, Protokolle und Personen sind ausgedacht; es gibt keinen Bezug zu einer bestehenden Behörde oder Software.</COMMENT>
+      <CREATION-TIME>2026-12-09T22:27:31+01:00</CREATION-TIME>
+      <REQ-IF-TOOL-ID>anforderungskatalog</REQ-IF-TOOL-ID>
+      <REQ-IF-VERSION>1.0</REQ-IF-VERSION>
+      <SOURCE-TOOL-ID>anforderungskatalog</SOURCE-TOOL-ID>
+      <TITLE>Beispielkatalog „Genehmigungsverfahren im internationalen Artenschutz“</TITLE>
+    </REQ-IF-HEADER>
+  </THE-HEADER>
+  <CORE-CONTENT>
+    <REQ-IF-CONTENT>
+      <DATATYPES>
+        <DATATYPE-DEFINITION-STRING IDENTIFIER="DT-TEXT" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Text" MAX-LENGTH="32000" />
+        <DATATYPE-DEFINITION-ENUMERATION IDENTIFIER="DT-PRIORITAET" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Priorität">
+          <SPECIFIED-VALUES>
+            <ENUM-VALUE IDENTIFIER="EV-MUSS" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Muss">
+              <PROPERTIES>
+                <EMBEDDED-VALUE KEY="0" OTHER-CONTENT="Muss" />
+              </PROPERTIES>
+            </ENUM-VALUE>
+            <ENUM-VALUE IDENTIFIER="EV-SOLL" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Soll">
+              <PROPERTIES>
+                <EMBEDDED-VALUE KEY="1" OTHER-CONTENT="Soll" />
+              </PROPERTIES>
+            </ENUM-VALUE>
+            <ENUM-VALUE IDENTIFIER="EV-KANN" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Kann">
+              <PROPERTIES>
+                <EMBEDDED-VALUE KEY="2" OTHER-CONTENT="Kann" />
+              </PROPERTIES>
+            </ENUM-VALUE>
+          </SPECIFIED-VALUES>
+        </DATATYPE-DEFINITION-ENUMERATION>
+      </DATATYPES>
+      <SPEC-TYPES>
+        <SPEC-OBJECT-TYPE IDENTIFIER="SOT-ANFORDERUNG" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Anforderung">
+          <SPEC-ATTRIBUTES>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-KENNUNG" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="ReqIF.ForeignID">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-TEXT</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-TEXT" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="ReqIF.Text">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-TEXT</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-FACHPROZESS" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Fachprozess">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-TEXT</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-QUELLE" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Quelle">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-TEXT</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-AKZEPTANZ" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Akzeptanzkriterium">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-TEXT</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-BEGRUENDUNG" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Begründung">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-TEXT</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-STATUS" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Status">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-TEXT</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-MESSGROESSE" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Messgröße">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-TEXT</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-ENUMERATION IDENTIFIER="AD-PRIORITAET" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Priorität" MULTI-VALUED="false">
+              <TYPE>
+                <DATATYPE-DEFINITION-ENUMERATION-REF>DT-PRIORITAET</DATATYPE-DEFINITION-ENUMERATION-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-ENUMERATION>
+          </SPEC-ATTRIBUTES>
+        </SPEC-OBJECT-TYPE>
+        <SPEC-OBJECT-TYPE IDENTIFIER="SOT-UEBERSCHRIFT" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Überschrift">
+          <SPEC-ATTRIBUTES>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-UEBERSCHRIFT" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="ReqIF.ChapterName">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-TEXT</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+          </SPEC-ATTRIBUTES>
+        </SPEC-OBJECT-TYPE>
+        <SPEC-RELATION-TYPE IDENTIFIER="SRT-ABHAENGIG" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="hängt ab von" />
+        <SPECIFICATION-TYPE IDENTIFIER="SPT-KATALOG" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Anforderungskatalog" />
+      </SPEC-TYPES>
+      <SPEC-OBJECTS>
+        <SPEC-OBJECT IDENTIFIER="SO-TS-GV" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Fachverfahren Genehmigung">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV Fachverfahren Genehmigung">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-UEBERSCHRIFT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-UEBERSCHRIFT</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-TS-RD" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Referenzdatenbank Taxonomie und Schutzstatus">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="RD Referenzdatenbank Taxonomie und Schutzstatus">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-UEBERSCHRIFT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-UEBERSCHRIFT</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-TS-PO" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Öffentliches Portal">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="PO Öffentliches Portal">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-UEBERSCHRIFT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-UEBERSCHRIFT</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-GV-001" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="GV-001">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV-001">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das System muss für jeden Antrag einen Vorgang mit einer eindeutigen Vorgangsnummer im Format JJJJ-NNNNNN anlegen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-01 Antrag erfassen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-01 Workshop „Antragsbearbeitung“ mit der Sachbearbeitung (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein neu erfasster Antrag; wenn die Sachbearbeitung ihn speichert; dann erhält der Vorgang eine Nummer im Format JJJJ-NNNNNN, die kein anderer Vorgang trägt.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Vorgangsnummern werden heute von Hand vergeben; im Workshop wurden doppelt vergebene Nummern berichtet.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Freigegeben">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-GV-002" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="GV-002">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV-002">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das System muss bei der Erfassung eines Antrags für jede Art einen Herkunftscode aus der Liste der zulässigen Codes verlangen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-01 Antrag erfassen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-04 Washingtoner Artenschutzübereinkommen (CITES) mit den Anhängen I bis III">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Antrag mit einer Art ohne Herkunftscode; wenn die Sachbearbeitung speichern will; dann weist das System das Speichern ab und nennt das fehlende Feld.&#10;Gegeben ein Antrag mit dem Herkunftscode „Q“, der nicht in der Liste steht; wenn die Sachbearbeitung speichern will; dann weist das System den Code zurück und zeigt die zulässigen Codes.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Der Herkunftscode ist Pflichtangabe jeder Genehmigung und Grundlage der Jahresstatistik.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Freigegeben">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-GV-003" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="GV-003">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV-003">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das System muss bei der Erfassung eines Antrags für jede Art einen Zweckcode aus der Liste der zulässigen Codes verlangen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-01 Antrag erfassen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-04 Washingtoner Artenschutzübereinkommen (CITES) mit den Anhängen I bis III">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Antrag mit einer Art ohne Zweckcode; wenn die Sachbearbeitung speichern will; dann weist das System das Speichern ab und nennt das fehlende Feld.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Der Zweckcode entscheidet mit über die Genehmigungsfähigkeit, etwa bei kommerziellen Vorhaben.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Freigegeben">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-GV-004" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="GV-004">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV-004">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das System muss bei der Prüfung den Schutzstatus jeder beantragten Art zum Eingangsdatum des Antrags anzeigen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-02 Antrag fachlich prüfen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-05 EU-Artenschutzverordnung, Verordnung (EG) Nr. 338/97, mit den Anhängen A bis D">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben eine Art, deren Schutzstatus sich nach dem Eingangsdatum geändert hat; wenn die Sachbearbeitung den Antrag prüft; dann zeigt das System den Schutzstatus zum Eingangsdatum und den heutigen Schutzstatus nebeneinander.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Maßgeblich ist der Schutzstatus am Tag des Eingangs, nicht der Stand am Tag der Prüfung.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Abgestimmt">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-GV-005" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="GV-005">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV-005">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das System muss eine im Antrag angegebene Art, die als Synonym erfasst ist, dem gültigen Namen zuordnen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-02 Antrag fachlich prüfen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-07 Interview mit zwei Personen der Sachbearbeitung (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Antrag mit einem Namen, der in der Referenzliste als Synonym steht; wenn die Sachbearbeitung den Antrag öffnet; dann zeigt das System den gültigen Namen und den angegebenen Namen als Synonym.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Antragstellende verwenden oft ältere Namen; ohne Zuordnung fehlt der Schutzstatus in der Prüfung.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Abgestimmt">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-GV-006" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="GV-006">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV-006">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das System soll vor der Entscheidung alle offenen Pflichtprüfungen eines Vorgangs als Liste anzeigen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-02 Antrag fachlich prüfen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-07 Interview mit zwei Personen der Sachbearbeitung (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Vorgang mit zwei offenen Pflichtprüfungen; wenn die Sachbearbeitung die Entscheidung aufruft; dann zeigt das System genau diese zwei Prüfungen mit Namen an.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Im Interview wurde berichtet, dass vergessene Prüfschritte erst bei der Fachaufsicht auffallen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="In Abstimmung">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-SOLL</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-GV-007" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="GV-007">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV-007">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das System muss eine Einfuhrgenehmigung erst dann erzeugen, wenn alle Pflichtprüfungen des Vorgangs abgeschlossen sind.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-03 Genehmigung erteilen oder versagen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-05 EU-Artenschutzverordnung, Verordnung (EG) Nr. 338/97, mit den Anhängen A bis D">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Vorgang mit einer offenen Pflichtprüfung; wenn die Sachbearbeitung eine Genehmigung erzeugen will; dann lehnt das System ab und nennt die offene Prüfung.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Eine Genehmigung ohne abgeschlossene Prüfung wäre rechtswidrig.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Freigegeben">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-GV-008" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="GV-008">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV-008">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das System muss jeden Bescheid als PDF/A-Dokument mit Vorgangsnummer und Ausstellungsdatum erzeugen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-03 Genehmigung erteilen oder versagen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-03 Anforderungsliste des Altverfahrens, Fassung 3 (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein abgeschlossener Vorgang; wenn die Sachbearbeitung den Bescheid erzeugt; dann besteht die Datei die PDF/A-Prüfung und trägt Vorgangsnummer und Ausstellungsdatum.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Bescheide werden elektronisch archiviert; das Archiv nimmt nur PDF/A an.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Abgestimmt">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-GV-009" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="GV-009">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV-009">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das System soll eine Ausfuhrgenehmigung aus den Daten eines vorhandenen Vorgangs vorbelegen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-03 Genehmigung erteilen oder versagen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-01 Workshop „Antragsbearbeitung“ mit der Sachbearbeitung (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein abgeschlossener Vorgang mit Einfuhrgenehmigung; wenn die Sachbearbeitung daraus eine Ausfuhrgenehmigung anlegt; dann sind Art, Herkunftscode und Stückzahl aus dem Vorgang übernommen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Bei der Wiederausfuhr werden heute dieselben Angaben ein zweites Mal abgetippt.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Entwurf">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-SOLL</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-GV-010" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="GV-010">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV-010">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das System muss den Jahresbericht als Tabelle je Art, Herkunftscode und Zweckcode für ein wählbares Kalenderjahr ausgeben.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-04 Jahresbericht erstellen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-05 EU-Artenschutzverordnung, Verordnung (EG) Nr. 338/97, mit den Anhängen A bis D">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben die Vorgänge eines Kalenderjahres; wenn die Fachaufsicht den Jahresbericht für dieses Jahr aufruft; dann stimmt die Summe der Stückzahlen je Art mit der Summe der Bescheide dieses Jahres überein.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Der Jahresbericht ist gesetzlich vorgeschrieben und wird heute aus mehreren Listen zusammengesetzt.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Abgestimmt">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-GV-011" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="GV-011">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV-011">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das System muss jede Änderung an einem Vorgang mit Person, Zeitpunkt, altem und neuem Wert protokollieren.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-02 Antrag fachlich prüfen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-08 Vorgaben des IT-Betriebs zu Protokollierung und Antwortzeiten (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben 200 Änderungen an Vorgängen im Abnahmetest; wenn die Prüferin das Änderungsprotokoll auswertet; dann findet sie alle 200 Änderungen mit Person, Zeitpunkt, altem und neuem Wert.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Entscheidungen müssen bei Widerspruch und Prüfung durch die Fachaufsicht nachvollziehbar sein.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Freigegeben">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Anteil protokollierter Änderungen: 100 % (Stichprobe von 200 Änderungen im Abnahmetest, abgeglichen mit dem Protokoll)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-GV-012" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="GV-012">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="GV-012">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das System kann den Jahresbericht zusätzlich als CSV-Datei ausgeben.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-04 Jahresbericht erstellen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-07 Interview mit zwei Personen der Sachbearbeitung (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein erzeugter Jahresbericht; wenn die Fachaufsicht „CSV“ wählt; dann enthält die Datei dieselben Zeilen und Summen wie die Tabelle am Bildschirm.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Fachaufsicht wertet den Bericht in einer Tabellenkalkulation weiter aus.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Entwurf">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-KANN</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-RD-001" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="RD-001">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="RD-001">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Referenzdatenbank muss jedes Taxon mit genau einem gültigen Namen und beliebig vielen Synonymen führen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-05 Taxonomie pflegen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-02 Workshop „Referenzdaten“ mit der Fachredaktion (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Taxon mit einem gültigen Namen; wenn die Fachredaktion einen zweiten gültigen Namen speichern will; dann lehnt die Referenzdatenbank ab und bietet an, ihn als Synonym anzulegen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Fachverfahren und Portal brauchen eine einzige verbindliche Schreibweise je Art.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Freigegeben">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-RD-002" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="RD-002">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="RD-002">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Referenzdatenbank muss zu jedem Synonym auf den zugehörigen gültigen Namen verweisen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-05 Taxonomie pflegen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-02 Workshop „Referenzdaten“ mit der Fachredaktion (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Synonym ohne Verweis; wenn die Fachredaktion es speichern will; dann verlangt die Referenzdatenbank die Angabe des gültigen Namens.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Ohne Verweis findet weder die Prüfung noch die Artensuche den Schutzstatus.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Freigegeben">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-RD-003" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="RD-003">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="RD-003">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Referenzdatenbank muss den Schutzstatus eines Taxons mit Gültigkeitsbeginn und Gültigkeitsende historisch führen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-06 Schutzstatus aktualisieren">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-05 EU-Artenschutzverordnung, Verordnung (EG) Nr. 338/97, mit den Anhängen A bis D">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Taxon, das am 01.03.2026 von Anhang B nach Anhang A gewechselt ist; wenn der Schutzstatus zum 15.02.2026 abgefragt wird; dann liefert die Referenzdatenbank Anhang B mit Gültigkeitsende 28.02.2026.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Prüfung braucht den Stand zum Eingangsdatum eines Antrags (siehe GV-004).">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Freigegeben">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-RD-004" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="RD-004">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="RD-004">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Referenzdatenbank muss für jedes Taxon den CITES-Anhang und den EU-Anhang getrennt speichern.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-06 Schutzstatus aktualisieren">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-04 Washingtoner Artenschutzübereinkommen (CITES) mit den Anhängen I bis III">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Taxon in CITES-Anhang II und EU-Anhang B; wenn nur der EU-Anhang auf A geändert wird; dann bleibt der CITES-Anhang II unverändert gespeichert.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Beide Einstufungen ändern sich unabhängig voneinander und haben unterschiedliche Folgen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Abgestimmt">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-RD-005" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="RD-005">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="RD-005">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Referenzdatenbank soll eine Änderung der Anhänge aus einer Tabellendatei einlesen und vor der Übernahme jede Abweichung zum Bestand anzeigen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-06 Schutzstatus aktualisieren">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-02 Workshop „Referenzdaten“ mit der Fachredaktion (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben eine Tabellendatei mit 120 Arten, davon 7 mit geändertem Anhang; wenn die Fachredaktion die Datei einliest; dann zeigt die Referenzdatenbank genau diese 7 Abweichungen vor der Übernahme.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Änderungen der Anhänge betreffen oft hunderte Arten; Einzelpflege ist fehleranfällig.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="In Abstimmung">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-SOLL</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-RD-006" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="RD-006">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="RD-006">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Referenzdatenbank muss das Löschen eines Taxons verhindern, auf das ein Vorgang verweist.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-05 Taxonomie pflegen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-03 Anforderungsliste des Altverfahrens, Fassung 3 (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Taxon, auf das ein Vorgang verweist; wenn die Fachredaktion es löschen will; dann lehnt die Referenzdatenbank ab und nennt die Zahl der verweisenden Vorgänge.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Abgeschlossene Vorgänge müssen ihren Bezug zur Art behalten.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Freigegeben">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-RD-007" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="RD-007">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="RD-007">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Referenzdatenbank soll eine Änderung an einem Taxon erst nach Freigabe durch eine zweite Person der Fachredaktion veröffentlichen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-05 Taxonomie pflegen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-02 Workshop „Referenzdaten“ mit der Fachredaktion (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben eine gespeicherte Änderung an einem Taxon; wenn dieselbe Person sie veröffentlichen will; dann lehnt die Referenzdatenbank ab und verlangt die Freigabe durch eine zweite Person.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Vier-Augen-Prinzip für Daten, die öffentlich angezeigt werden.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="In Abstimmung">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-SOLL</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-RD-008" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="RD-008">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="RD-008">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Referenzdatenbank muss Abfragen des Portals innerhalb der vereinbarten Antwortzeit beantworten.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-07 Schutzstatus nachschlagen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-08 Vorgaben des IT-Betriebs zu Protokollierung und Antwortzeiten (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Lasttest mit 20 Abfragen je Sekunde über 10 Minuten; wenn das 95. Perzentil der Antwortzeit ausgewertet wird; dann liegt es bei höchstens 500 ms.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Antwortzeit des Portals hängt direkt an der Referenzdatenbank.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Abgestimmt">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Antwortzeit je Abfrage: ≤ 500 ms (Lasttest mit 20 Abfragen je Sekunde über 10 Minuten, 95. Perzentil)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-RD-009" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="RD-009">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="RD-009">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Referenzdatenbank kann zu jedem Taxon einen deutschen Trivialnamen speichern.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-05 Taxonomie pflegen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-02 Workshop „Referenzdaten“ mit der Fachredaktion (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Taxon ohne deutschen Namen; wenn die Fachredaktion „Graupapagei“ einträgt; dann ist der Name gespeichert und in der Artensuche auffindbar.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Viele Anfragen aus der Öffentlichkeit nennen nur den deutschen Namen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Entwurf">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-KANN</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-PO-001" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="PO-001">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="PO-001">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das Portal muss die Suche nach einer Art über den wissenschaftlichen Namen, ein Synonym oder den deutschen Trivialnamen anbieten.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-07 Schutzstatus nachschlagen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-02 Workshop „Referenzdaten“ mit der Fachredaktion (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben eine Art mit wissenschaftlichem Namen, einem Synonym und einem deutschen Namen; wenn eine Person nach einem der drei Namen sucht; dann erscheint in allen drei Fällen dieselbe Art als Treffer.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Öffentlichkeit kennt meist nicht den gültigen wissenschaftlichen Namen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Freigegeben">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-PO-002" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="PO-002">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="PO-002">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das Portal muss zu jeder gefundenen Art den aktuellen Schutzstatus mit CITES-Anhang, EU-Anhang und Gültigkeitsbeginn anzeigen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-07 Schutzstatus nachschlagen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-05 EU-Artenschutzverordnung, Verordnung (EG) Nr. 338/97, mit den Anhängen A bis D">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben eine Art in CITES-Anhang II und EU-Anhang B seit 01.03.2026; wenn eine Person die Art aufruft; dann zeigt das Portal „CITES II, EU B, gültig seit 01.03.2026“.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das ist die häufigste Frage an die Behörde und soll ohne Anruf beantwortet werden.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Freigegeben">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-PO-003" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="PO-003">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="PO-003">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das Portal muss bei einem Treffer über ein Synonym den gültigen Namen mit einem Hinweis auf das Synonym anzeigen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-07 Schutzstatus nachschlagen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-02 Workshop „Referenzdaten“ mit der Fachredaktion (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Synonym in der Referenzliste; wenn eine Person danach sucht; dann zeigt das Portal den gültigen Namen und den Satz „gesucht als Synonym …“.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Sonst halten Suchende einen veralteten Namen für den gültigen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Abgestimmt">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-PO-004" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="PO-004">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="PO-004">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das Portal soll auf jeder Ergebnisseite das Datum der letzten Änderung der Referenzdaten anzeigen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-07 Schutzstatus nachschlagen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-02 Workshop „Referenzdaten“ mit der Fachredaktion (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben eine Änderung der Referenzdaten am 05.12.2026; wenn eine Person danach eine Ergebnisseite aufruft; dann steht dort „Stand der Daten: 05.12.2026“.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Nutzende sollen erkennen, auf welchem Stand die Auskunft beruht.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Abgestimmt">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-SOLL</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-PO-005" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="PO-005">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="PO-005">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das Portal muss einen Antrag auf Einfuhrgenehmigung als Online-Formular mit denselben Pflichtfeldern wie die Erfassung im Fachverfahren annehmen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-08 Antrag online einreichen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-01 Workshop „Antragsbearbeitung“ mit der Sachbearbeitung (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Online-Antrag ohne Herkunftscode; wenn die antragstellende Person absenden will; dann weist das Portal auf das fehlende Pflichtfeld hin und sendet nicht ab.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Online-Anträge sollen ohne erneute Erfassung in den Vorgang übergehen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="In Abstimmung">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-PO-006" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="PO-006">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="PO-006">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das Portal muss nach dem Absenden eines Antrags eine Eingangsbestätigung mit der Vorgangsnummer anzeigen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-08 Antrag online einreichen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-01 Workshop „Antragsbearbeitung“ mit der Sachbearbeitung (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein vollständig ausgefüllter Online-Antrag; wenn die antragstellende Person ihn absendet; dann zeigt das Portal eine Bestätigung mit einer Vorgangsnummer im Format JJJJ-NNNNNN.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Antragstellende brauchen die Nummer für Rückfragen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Entwurf">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-PO-007" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="PO-007">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="PO-007">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das Portal muss Suchergebnisse innerhalb der vereinbarten Antwortzeit anzeigen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-07 Schutzstatus nachschlagen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-08 Vorgaben des IT-Betriebs zu Protokollierung und Antwortzeiten (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben ein Lasttest mit 50 gleichzeitigen Nutzenden über 15 Minuten; wenn das 95. Perzentil der Antwortzeit ausgewertet wird; dann liegt es bei höchstens 2 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Die Artensuche ist die meistgenutzte Seite des Portals.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Abgestimmt">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Antwortzeit vom Absenden der Suche bis zur Ergebnisliste: ≤ 2 s (Lasttest mit 50 gleichzeitigen Nutzenden über 15 Minuten, 95. Perzentil)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-PO-008" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="PO-008">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="PO-008">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das Portal muss alle Seiten und Formulare barrierefrei nach BITV 2.0 bereitstellen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-08 Antrag online einreichen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-06 Barrierefreie-Informationstechnik-Verordnung (BITV 2.0)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben alle Seiten und Formularschritte des Portals; wenn die automatische und die manuelle Prüfung durchlaufen sind; dann ist kein Verstoß der Stufen A und AA offen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gesetzliche Pflicht für öffentliche Stellen.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Freigegeben">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Verstöße gegen WCAG 2.1, Stufen A und AA: 0 Verstöße (automatische Prüfung aller Seiten und manuelle Prüfung aller Formularschritte)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-MUSS</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-PO-009" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="PO-009">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="PO-009">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-KENNUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Das Portal kann die Ergebnisliste einer Artensuche als CSV-Datei zum Herunterladen anbieten.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="FP-07 Schutzstatus nachschlagen">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-FACHPROZESS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Q-02 Workshop „Referenzdaten“ mit der Fachredaktion (erfunden)">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-QUELLE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gegeben eine Artensuche mit 12 Treffern; wenn eine Person „CSV herunterladen“ wählt; dann enthält die Datei 12 Zeilen mit Name und Schutzstatus.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-AKZEPTANZ</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Händler und Zoos fragen regelmäßig nach Listen für ihren Bestand.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-BEGRUENDUNG</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Entwurf">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-STATUS</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-MESSGROESSE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-ENUMERATION>
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-ENUMERATION-REF>AD-PRIORITAET</ATTRIBUTE-DEFINITION-ENUMERATION-REF>
+              </DEFINITION>
+              <VALUES>
+                <ENUM-VALUE-REF>EV-KANN</ENUM-VALUE-REF>
+              </VALUES>
+            </ATTRIBUTE-VALUE-ENUMERATION>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-ANFORDERUNG</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+      </SPEC-OBJECTS>
+      <SPEC-RELATIONS>
+        <SPEC-RELATION IDENTIFIER="SR-GV-004-RD-003" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-GV-004</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-RD-003</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-ABHAENGIG</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="SR-GV-005-RD-002" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-GV-005</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-RD-002</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-ABHAENGIG</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="SR-GV-007-GV-006" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-GV-007</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-GV-006</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-ABHAENGIG</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="SR-PO-002-RD-003" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-PO-002</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-RD-003</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-ABHAENGIG</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="SR-PO-002-RD-004" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-PO-002</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-RD-004</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-ABHAENGIG</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="SR-PO-003-RD-002" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-PO-003</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-RD-002</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-ABHAENGIG</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="SR-PO-005-GV-002" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-PO-005</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-GV-002</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-ABHAENGIG</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="SR-PO-005-GV-003" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-PO-005</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-GV-003</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-ABHAENGIG</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="SR-PO-006-GV-001" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-PO-006</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-GV-001</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-ABHAENGIG</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="SR-PO-007-RD-008" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-PO-007</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-RD-008</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-ABHAENGIG</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+      </SPEC-RELATIONS>
+      <SPECIFICATIONS>
+        <SPECIFICATION IDENTIFIER="SP-KATALOG" LAST-CHANGE="2026-12-09T00:00:00+01:00" LONG-NAME="Beispielkatalog „Genehmigungsverfahren im internationalen Artenschutz“">
+          <CHILDREN>
+            <SPEC-HIERARCHY IDENTIFIER="SH-TS-GV" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="SH-GV-001" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-GV-001</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-GV-002" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-GV-002</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-GV-003" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-GV-003</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-GV-004" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-GV-004</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-GV-005" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-GV-005</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-GV-006" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-GV-006</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-GV-007" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-GV-007</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-GV-008" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-GV-008</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-GV-009" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-GV-009</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-GV-010" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-GV-010</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-GV-011" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-GV-011</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-GV-012" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-GV-012</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-TS-GV</SPEC-OBJECT-REF>
+              </OBJECT>
+            </SPEC-HIERARCHY>
+            <SPEC-HIERARCHY IDENTIFIER="SH-TS-RD" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="SH-RD-001" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-RD-001</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-RD-002" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-RD-002</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-RD-003" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-RD-003</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-RD-004" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-RD-004</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-RD-005" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-RD-005</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-RD-006" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-RD-006</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-RD-007" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-RD-007</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-RD-008" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-RD-008</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-RD-009" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-RD-009</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-TS-RD</SPEC-OBJECT-REF>
+              </OBJECT>
+            </SPEC-HIERARCHY>
+            <SPEC-HIERARCHY IDENTIFIER="SH-TS-PO" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="SH-PO-001" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-PO-001</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-PO-002" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-PO-002</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-PO-003" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-PO-003</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-PO-004" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-PO-004</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-PO-005" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-PO-005</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-PO-006" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-PO-006</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-PO-007" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-PO-007</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-PO-008" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-PO-008</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="SH-PO-009" LAST-CHANGE="2026-12-09T00:00:00+01:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-PO-009</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-TS-PO</SPEC-OBJECT-REF>
+              </OBJECT>
+            </SPEC-HIERARCHY>
+          </CHILDREN>
+          <TYPE>
+            <SPECIFICATION-TYPE-REF>SPT-KATALOG</SPECIFICATION-TYPE-REF>
+          </TYPE>
+        </SPECIFICATION>
+      </SPECIFICATIONS>
+    </REQ-IF-CONTENT>
+  </CORE-CONTENT>
+</REQ-IF>

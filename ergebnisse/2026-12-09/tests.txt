@@ -1,0 +1,33 @@
+test_bericht_und_muster (tests.test_exporte.Dokumente.test_bericht_und_muster) ... ok
+test_pruefprotokoll_fehlerbeispiel (tests.test_exporte.Dokumente.test_pruefprotokoll_fehlerbeispiel) ... ok
+test_csv_enthaelt_alle_anforderungen (tests.test_exporte.Exporte.test_csv_enthaelt_alle_anforderungen) ... ok
+test_reqif_fehlerbeispiel_ohne_doppelte_ids (tests.test_exporte.Exporte.test_reqif_fehlerbeispiel_ohne_doppelte_ids) ... ok
+test_reqif_pflichtteile (tests.test_exporte.Exporte.test_reqif_pflichtteile) ... ok
+test_reqif_pruefung_erkennt_kaputte_referenz (tests.test_exporte.Exporte.test_reqif_pruefung_erkennt_kaputte_referenz) ... ok
+test_reqif_pruefung_erkennt_unvollstaendiges_xml (tests.test_exporte.Exporte.test_reqif_pruefung_erkennt_unvollstaendiges_xml) ... ok
+test_reqif_wohlgeformt_und_referenziell_stimmig (tests.test_exporte.Exporte.test_reqif_wohlgeformt_und_referenziell_stimmig) ... ok
+test_r02_schema (tests.test_regeln.EinzelneRegeln.test_r02_schema) ... ok
+test_r03_prioritaet_unzulaessig (tests.test_regeln.EinzelneRegeln.test_r03_prioritaet_unzulaessig) ... ok
+test_r04_dann_fehlt (tests.test_regeln.EinzelneRegeln.test_r04_dann_fehlt) ... ok
+test_r04_kein_kriterium (tests.test_regeln.EinzelneRegeln.test_r04_kein_kriterium) ... ok
+test_r05_modalverb_passt_nicht (tests.test_regeln.EinzelneRegeln.test_r05_modalverb_passt_nicht) ... ok
+test_r06_messgroesse_gilt_als_mass (tests.test_regeln.EinzelneRegeln.test_r06_messgroesse_gilt_als_mass) ... ok
+test_r06_vage_in_akzeptanz (tests.test_regeln.EinzelneRegeln.test_r06_vage_in_akzeptanz) ... ok
+test_r07_glossar_ohne_definition (tests.test_regeln.EinzelneRegeln.test_r07_glossar_ohne_definition) ... ok
+test_r08_unbekannte_abhaengigkeit (tests.test_regeln.EinzelneRegeln.test_r08_unbekannte_abhaengigkeit) ... ok
+test_r08_unbekannter_fachprozess (tests.test_regeln.EinzelneRegeln.test_r08_unbekannter_fachprozess) ... ok
+test_r09_anwendungsfall_ohne_anforderung (tests.test_regeln.EinzelneRegeln.test_r09_anwendungsfall_ohne_anforderung) ... ok
+test_r10_nfr_ohne_messgroesse (tests.test_regeln.EinzelneRegeln.test_r10_nfr_ohne_messgroesse) ... ok
+test_r11_zwei_aussagen (tests.test_regeln.EinzelneRegeln.test_r11_zwei_aussagen) ... ok
+test_genau_die_eingebauten_fehler (tests.test_regeln.Fehlerbeispiel.test_genau_die_eingebauten_fehler) ... ok
+test_vage_woerter_benannt (tests.test_regeln.Fehlerbeispiel.test_vage_woerter_benannt) ... ok
+test_klartext (tests.test_regeln.Rueckverfolgbarkeit.test_klartext) ... ok
+test_mehrstufige_abhaengigkeit (tests.test_regeln.Rueckverfolgbarkeit.test_mehrstufige_abhaengigkeit) ... ok
+test_wirkungsanalyse_folgt_abhaengigkeiten (tests.test_regeln.Rueckverfolgbarkeit.test_wirkungsanalyse_folgt_abhaengigkeiten) ... ok
+test_null_befunde (tests.test_regeln.SaubererKatalog.test_null_befunde) ... ok
+test_umfang (tests.test_regeln.SaubererKatalog.test_umfang) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.133s
+
+OK

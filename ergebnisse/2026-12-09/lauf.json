@@ -1,0 +1,72 @@
+{
+  "datum": "2026-12-09",
+  "python": "3.12.7",
+  "system": "Darwin",
+  "tests": {
+    "anzahl": 28,
+    "fehlgeschlagen": 0,
+    "gruen": true,
+    "laufzeit_s": 0.137
+  },
+  "katalog": {
+    "anforderungen": 30,
+    "regeln": 11,
+    "befunde": 0,
+    "befunde_je_anforderung": 0.0,
+    "befunde_je_regel": {
+      "R01": 0,
+      "R02": 0,
+      "R03": 0,
+      "R04": 0,
+      "R05": 0,
+      "R06": 0,
+      "R07": 0,
+      "R08": 0,
+      "R09": 0,
+      "R10": 0,
+      "R11": 0
+    },
+    "fachprozesse": 8,
+    "teilsysteme": 3,
+    "quellen": 8,
+    "glossar": 13,
+    "anwendungsfaelle": 7
+  },
+  "fehlerbeispiel": {
+    "anforderungen": 6,
+    "regeln": 11,
+    "befunde": 5,
+    "befunde_je_anforderung": 0.83,
+    "befunde_je_regel": {
+      "R01": 1,
+      "R02": 0,
+      "R03": 1,
+      "R04": 0,
+      "R05": 0,
+      "R06": 1,
+      "R07": 1,
+      "R08": 0,
+      "R09": 1,
+      "R10": 0,
+      "R11": 0
+    },
+    "befunde_liste": [
+      "R01 GV-002",
+      "R03 GV-003",
+      "R06 GV-004",
+      "R07 GV-005",
+      "R09 FP-03"
+    ]
+  },
+  "exporte": {
+    "csv_zeilen": 30,
+    "csv_alle_anforderungen": true,
+    "reqif_fehler": [],
+    "reqif_anforderungen": 30,
+    "reqif_alle_anforderungen": true,
+    "reqif_spec_objects": 33
+  },
+  "laufzeit_s": 0.024,
+  "gesamt_s": 0.162,
+  "erzeugt": "2026-12-09T22:27:31+01:00"
+}
