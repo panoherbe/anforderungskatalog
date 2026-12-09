@@ -72,7 +72,7 @@ Ein Prototyp, gebaut, um zu zeigen, wie Anforderungen nachvollziehbar erhoben, g
 
 ## Lizenz
 
-AGPL-3.0-or-later ([LICENSE](LICENSE)). Auftraggeber erhalten im Auftrag die vertraglich vereinbarte Lizenz.
+AGPL-3.0-only ([LICENSE](LICENSE)). Auftraggeber erhalten im Auftrag die vertraglich vereinbarte Lizenz.
 
 ## Kontakt
 

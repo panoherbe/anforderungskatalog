@@ -2,7 +2,7 @@
 name = "anforderungskatalog"
 version = "0.1.0"
 description = "Anforderungskatalog prüfen, rückverfolgen und austauschen: Prüfregeln nach ISO/IEC/IEEE 29148, Rückverfolgbarkeit, CSV- und ReqIF-Export, HTML-Bericht (Prototyp)"
-license = "AGPL-3.0-or-later"
+license = "AGPL-3.0-only"
 authors = [{ name = "Panagiotis Herbe" }]
 requires-python = ">=3.12"
 dependencies = ["pyyaml>=6"]
