@@ -1,0 +1,603 @@
+# Beispielkatalog mit ERFUNDENEN Daten.
+# Das Verfahren, die Workshops, Interviews, Protokolle und Personen sind ausgedacht. Öffentlich sind nur die
+# allgemeinen Begriffe des Artenschutzes (CITES-Anhänge, Herkunfts- und Zweckcode) und die genannten Rechtsquellen.
+#
+# Schreibweise im Anforderungstext: [Begriff] verweist auf das Glossar, [Begriff|Beugung] zeigt die Beugung an,
+# z. B. [Antrag|Antrags]. Jede so markierte Stelle muss im Glossar stehen (Prüfregel R07).
+
+titel: Beispielkatalog „Genehmigungsverfahren im internationalen Artenschutz“
+hinweis: >-
+  Erfundenes Beispiel. Verfahren, Workshops, Protokolle und Personen sind ausgedacht; es gibt keinen Bezug zu einer
+  bestehenden Behörde oder Software.
+stand: "2026-12-09"
+version: "1.0"
+
+teilsysteme:
+  - kennung: GV
+    name: Fachverfahren Genehmigung
+    beschreibung: Erfassen, Prüfen und Bescheiden von Ein- und Ausfuhranträgen durch die Sachbearbeitung.
+  - kennung: RD
+    name: Referenzdatenbank Taxonomie und Schutzstatus
+    beschreibung: Gültige Namen, Synonyme und Schutzstatus aller Arten, gepflegt von der Fachredaktion.
+  - kennung: PO
+    name: Öffentliches Portal
+    beschreibung: Artensuche mit Schutzstatus für alle und Online-Antrag für Antragstellende.
+
+# Fachprozesse mit ihrem Namen im BPMN-Modell (Schema „Objekt + Verrichtung“).
+fachprozesse:
+  - kennung: FP-01
+    name: Antrag erfassen
+    teilsystem: GV
+    rolle: Sachbearbeitung
+  - kennung: FP-02
+    name: Antrag fachlich prüfen
+    teilsystem: GV
+    rolle: Sachbearbeitung
+  - kennung: FP-03
+    name: Genehmigung erteilen oder versagen
+    teilsystem: GV
+    rolle: Sachbearbeitung
+  - kennung: FP-04
+    name: Jahresbericht erstellen
+    teilsystem: GV
+    rolle: Fachaufsicht
+  - kennung: FP-05
+    name: Taxonomie pflegen
+    teilsystem: RD
+    rolle: Fachredaktion
+  - kennung: FP-06
+    name: Schutzstatus aktualisieren
+    teilsystem: RD
+    rolle: Fachredaktion
+  - kennung: FP-07
+    name: Schutzstatus nachschlagen
+    teilsystem: PO
+    rolle: Öffentlichkeit
+  - kennung: FP-08
+    name: Antrag online einreichen
+    teilsystem: PO
+    rolle: Antragstellende
+
+quellen:
+  - kennung: Q-01
+    art: Workshop-Protokoll
+    titel: Workshop „Antragsbearbeitung“ mit der Sachbearbeitung (erfunden)
+    datum: "2026-10-14"
+  - kennung: Q-02
+    art: Workshop-Protokoll
+    titel: Workshop „Referenzdaten“ mit der Fachredaktion (erfunden)
+    datum: "2026-10-21"
+  - kennung: Q-03
+    art: Bestandsanforderung
+    titel: Anforderungsliste des Altverfahrens, Fassung 3 (erfunden)
+    datum: "2025-06-30"
+  - kennung: Q-04
+    art: Gesetz allgemein
+    titel: Washingtoner Artenschutzübereinkommen (CITES) mit den Anhängen I bis III
+    datum: ""
+  - kennung: Q-05
+    art: Gesetz allgemein
+    titel: EU-Artenschutzverordnung, Verordnung (EG) Nr. 338/97, mit den Anhängen A bis D
+    datum: ""
+  - kennung: Q-06
+    art: Gesetz allgemein
+    titel: Barrierefreie-Informationstechnik-Verordnung (BITV 2.0)
+    datum: ""
+  - kennung: Q-07
+    art: Interview
+    titel: Interview mit zwei Personen der Sachbearbeitung (erfunden)
+    datum: "2026-10-28"
+  - kennung: Q-08
+    art: Betriebsvorgabe
+    titel: Vorgaben des IT-Betriebs zu Protokollierung und Antwortzeiten (erfunden)
+    datum: "2026-09-15"
+
+glossar:
+  - begriff: Antrag
+    definition: Schriftliches oder elektronisches Ersuchen um eine Ein- oder Ausfuhrgenehmigung für eine oder mehrere Arten.
+  - begriff: Vorgang
+    definition: Die Akte zu einem Antrag im Fachverfahren, vom Eingang bis zum Bescheid, mit eindeutiger Vorgangsnummer.
+  - begriff: Bescheid
+    definition: Die Entscheidung über einen Antrag, als Genehmigung oder Versagung.
+  - begriff: Einfuhrgenehmigung
+    definition: Genehmigung, Exemplare einer geschützten Art in die EU einzuführen.
+  - begriff: Ausfuhrgenehmigung
+    definition: Genehmigung, Exemplare einer geschützten Art aus der EU auszuführen.
+  - begriff: Herkunftscode
+    definition: Einbuchstabiger Code für die Herkunft eines Exemplars, etwa W (der Natur entnommen) oder C (in Gefangenschaft gezüchtet).
+  - begriff: Zweckcode
+    definition: Einbuchstabiger Code für den Zweck des Vorhabens, etwa T (kommerziell) oder S (wissenschaftlich).
+  - begriff: CITES-Anhang
+    definition: Einstufung einer Art in Anhang I, II oder III des Washingtoner Artenschutzübereinkommens.
+  - begriff: EU-Anhang
+    definition: Einstufung einer Art in Anhang A, B, C oder D der EU-Artenschutzverordnung.
+  - begriff: Schutzstatus
+    definition: Die zu einem Zeitpunkt gültige Einstufung einer Art in CITES-Anhang und EU-Anhang.
+  - begriff: Taxon
+    definition: Eine Einheit der biologischen Systematik, hier meist eine Art oder Unterart.
+  - begriff: gültiger Name
+    definition: Der wissenschaftliche Name, unter dem ein Taxon in der Referenzliste geführt wird.
+  - begriff: Synonym
+    definition: Ein anderer wissenschaftlicher Name desselben Taxons, der auf den gültigen Namen verweist.
+
+# Anwendungsfälle mit dem Bildschirm im Klickprototyp, an dem sie gezeigt werden (Prototyp erfunden).
+anwendungsfaelle:
+  - kennung: AF-01
+    name: Einfuhrantrag erfassen
+    prototyp: Klickprototyp, Maske „Neuer Antrag“
+  - kennung: AF-02
+    name: Antrag prüfen und bescheiden
+    prototyp: Klickprototyp, Maske „Prüfung“
+  - kennung: AF-03
+    name: Art in der Referenzliste pflegen
+    prototyp: Klickprototyp, Maske „Taxon bearbeiten“
+  - kennung: AF-04
+    name: Schutzstatus einer Art nachschlagen
+    prototyp: Klickprototyp, Portalseite „Artensuche“
+  - kennung: AF-05
+    name: Antrag online stellen
+    prototyp: Klickprototyp, Portalformular „Antrag“
+  - kennung: AF-06
+    name: Jahresbericht ausgeben
+    prototyp: Klickprototyp, Bericht „Jahresstatistik“
+  - kennung: AF-07
+    name: Änderung der Anhänge einspielen
+    prototyp: Klickprototyp, Maske „Anhänge abgleichen“
+
+anforderungen:
+  # ---------------------------------------------------------------- Fachverfahren Genehmigung
+  - kennung: GV-001
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss für jeden [Antrag] einen [Vorgang] mit einer eindeutigen Vorgangsnummer im Format JJJJ-NNNNNN anlegen.
+    prioritaet: Muss
+    status: Freigegeben
+    fachprozess: FP-01
+    quelle: Q-01
+    begruendung: Vorgangsnummern werden heute von Hand vergeben; im Workshop wurden doppelt vergebene Nummern berichtet.
+    anwendungsfall: AF-01
+    akzeptanz:
+      - gegeben: ein neu erfasster Antrag
+        wenn: die Sachbearbeitung ihn speichert
+        dann: erhält der Vorgang eine Nummer im Format JJJJ-NNNNNN, die kein anderer Vorgang trägt
+  - kennung: GV-002
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss bei der Erfassung eines [Antrag|Antrags] für jede Art einen [Herkunftscode] aus der Liste der zulässigen Codes verlangen.
+    prioritaet: Muss
+    status: Freigegeben
+    fachprozess: FP-01
+    quelle: Q-04
+    begruendung: Der Herkunftscode ist Pflichtangabe jeder Genehmigung und Grundlage der Jahresstatistik.
+    anwendungsfall: AF-01
+    akzeptanz:
+      - gegeben: ein Antrag mit einer Art ohne Herkunftscode
+        wenn: die Sachbearbeitung speichern will
+        dann: weist das System das Speichern ab und nennt das fehlende Feld
+      - gegeben: ein Antrag mit dem Herkunftscode „Q“, der nicht in der Liste steht
+        wenn: die Sachbearbeitung speichern will
+        dann: weist das System den Code zurück und zeigt die zulässigen Codes
+  - kennung: GV-003
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss bei der Erfassung eines [Antrag|Antrags] für jede Art einen [Zweckcode] aus der Liste der zulässigen Codes verlangen.
+    prioritaet: Muss
+    status: Freigegeben
+    fachprozess: FP-01
+    quelle: Q-04
+    begruendung: Der Zweckcode entscheidet mit über die Genehmigungsfähigkeit, etwa bei kommerziellen Vorhaben.
+    anwendungsfall: AF-01
+    akzeptanz:
+      - gegeben: ein Antrag mit einer Art ohne Zweckcode
+        wenn: die Sachbearbeitung speichern will
+        dann: weist das System das Speichern ab und nennt das fehlende Feld
+  - kennung: GV-004
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss bei der Prüfung den [Schutzstatus] jeder beantragten Art zum Eingangsdatum des [Antrag|Antrags] anzeigen.
+    prioritaet: Muss
+    status: Abgestimmt
+    fachprozess: FP-02
+    quelle: Q-05
+    begruendung: Maßgeblich ist der Schutzstatus am Tag des Eingangs, nicht der Stand am Tag der Prüfung.
+    anwendungsfall: AF-02
+    abhaengig_von: [RD-003]
+    akzeptanz:
+      - gegeben: eine Art, deren Schutzstatus sich nach dem Eingangsdatum geändert hat
+        wenn: die Sachbearbeitung den Antrag prüft
+        dann: zeigt das System den Schutzstatus zum Eingangsdatum und den heutigen Schutzstatus nebeneinander
+  - kennung: GV-005
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss eine im [Antrag] angegebene Art, die als [Synonym] erfasst ist, dem [gültiger Name|gültigen Namen] zuordnen.
+    prioritaet: Muss
+    status: Abgestimmt
+    fachprozess: FP-02
+    quelle: Q-07
+    begruendung: Antragstellende verwenden oft ältere Namen; ohne Zuordnung fehlt der Schutzstatus in der Prüfung.
+    anwendungsfall: AF-02
+    abhaengig_von: [RD-002]
+    akzeptanz:
+      - gegeben: ein Antrag mit einem Namen, der in der Referenzliste als Synonym steht
+        wenn: die Sachbearbeitung den Antrag öffnet
+        dann: zeigt das System den gültigen Namen und den angegebenen Namen als Synonym
+  - kennung: GV-006
+    teilsystem: GV
+    typ: funktional
+    text: Das System soll vor der Entscheidung alle offenen Pflichtprüfungen eines [Vorgang|Vorgangs] als Liste anzeigen.
+    prioritaet: Soll
+    status: In Abstimmung
+    fachprozess: FP-02
+    quelle: Q-07
+    begruendung: Im Interview wurde berichtet, dass vergessene Prüfschritte erst bei der Fachaufsicht auffallen.
+    anwendungsfall: AF-02
+    akzeptanz:
+      - gegeben: ein Vorgang mit zwei offenen Pflichtprüfungen
+        wenn: die Sachbearbeitung die Entscheidung aufruft
+        dann: zeigt das System genau diese zwei Prüfungen mit Namen an
+  - kennung: GV-007
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss eine [Einfuhrgenehmigung] erst dann erzeugen, wenn alle Pflichtprüfungen des [Vorgang|Vorgangs] abgeschlossen sind.
+    prioritaet: Muss
+    status: Freigegeben
+    fachprozess: FP-03
+    quelle: Q-05
+    begruendung: Eine Genehmigung ohne abgeschlossene Prüfung wäre rechtswidrig.
+    anwendungsfall: AF-02
+    abhaengig_von: [GV-006]
+    akzeptanz:
+      - gegeben: ein Vorgang mit einer offenen Pflichtprüfung
+        wenn: die Sachbearbeitung eine Genehmigung erzeugen will
+        dann: lehnt das System ab und nennt die offene Prüfung
+  - kennung: GV-008
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss jeden [Bescheid] als PDF/A-Dokument mit Vorgangsnummer und Ausstellungsdatum erzeugen.
+    prioritaet: Muss
+    status: Abgestimmt
+    fachprozess: FP-03
+    quelle: Q-03
+    begruendung: Bescheide werden elektronisch archiviert; das Archiv nimmt nur PDF/A an.
+    anwendungsfall: AF-02
+    akzeptanz:
+      - gegeben: ein abgeschlossener Vorgang
+        wenn: die Sachbearbeitung den Bescheid erzeugt
+        dann: besteht die Datei die PDF/A-Prüfung und trägt Vorgangsnummer und Ausstellungsdatum
+  - kennung: GV-009
+    teilsystem: GV
+    typ: funktional
+    text: Das System soll eine [Ausfuhrgenehmigung] aus den Daten eines vorhandenen [Vorgang|Vorgangs] vorbelegen.
+    prioritaet: Soll
+    status: Entwurf
+    fachprozess: FP-03
+    quelle: Q-01
+    begruendung: Bei der Wiederausfuhr werden heute dieselben Angaben ein zweites Mal abgetippt.
+    anwendungsfall: AF-02
+    akzeptanz:
+      - gegeben: ein abgeschlossener Vorgang mit Einfuhrgenehmigung
+        wenn: die Sachbearbeitung daraus eine Ausfuhrgenehmigung anlegt
+        dann: sind Art, Herkunftscode und Stückzahl aus dem Vorgang übernommen
+  - kennung: GV-010
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss den Jahresbericht als Tabelle je Art, [Herkunftscode] und [Zweckcode] für ein wählbares Kalenderjahr ausgeben.
+    prioritaet: Muss
+    status: Abgestimmt
+    fachprozess: FP-04
+    quelle: Q-05
+    begruendung: Der Jahresbericht ist gesetzlich vorgeschrieben und wird heute aus mehreren Listen zusammengesetzt.
+    anwendungsfall: AF-06
+    akzeptanz:
+      - gegeben: die Vorgänge eines Kalenderjahres
+        wenn: die Fachaufsicht den Jahresbericht für dieses Jahr aufruft
+        dann: stimmt die Summe der Stückzahlen je Art mit der Summe der Bescheide dieses Jahres überein
+  - kennung: GV-011
+    teilsystem: GV
+    typ: nicht-funktional
+    text: Das System muss jede Änderung an einem [Vorgang] mit Person, Zeitpunkt, altem und neuem Wert protokollieren.
+    prioritaet: Muss
+    status: Freigegeben
+    fachprozess: FP-02
+    quelle: Q-08
+    begruendung: Entscheidungen müssen bei Widerspruch und Prüfung durch die Fachaufsicht nachvollziehbar sein.
+    anwendungsfall: AF-02
+    messgroesse:
+      groesse: Anteil protokollierter Änderungen
+      wert: "100"
+      einheit: "%"
+      messverfahren: Stichprobe von 200 Änderungen im Abnahmetest, abgeglichen mit dem Protokoll
+    akzeptanz:
+      - gegeben: 200 Änderungen an Vorgängen im Abnahmetest
+        wenn: die Prüferin das Änderungsprotokoll auswertet
+        dann: findet sie alle 200 Änderungen mit Person, Zeitpunkt, altem und neuem Wert
+  - kennung: GV-012
+    teilsystem: GV
+    typ: funktional
+    text: Das System kann den Jahresbericht zusätzlich als CSV-Datei ausgeben.
+    prioritaet: Kann
+    status: Entwurf
+    fachprozess: FP-04
+    quelle: Q-07
+    begruendung: Die Fachaufsicht wertet den Bericht in einer Tabellenkalkulation weiter aus.
+    anwendungsfall: AF-06
+    akzeptanz:
+      - gegeben: ein erzeugter Jahresbericht
+        wenn: die Fachaufsicht „CSV“ wählt
+        dann: enthält die Datei dieselben Zeilen und Summen wie die Tabelle am Bildschirm
+
+  # ---------------------------------------------------------------- Referenzdatenbank
+  - kennung: RD-001
+    teilsystem: RD
+    typ: funktional
+    text: Die Referenzdatenbank muss jedes [Taxon] mit genau einem [gültiger Name|gültigen Namen] und beliebig vielen [Synonym|Synonymen] führen.
+    prioritaet: Muss
+    status: Freigegeben
+    fachprozess: FP-05
+    quelle: Q-02
+    begruendung: Fachverfahren und Portal brauchen eine einzige verbindliche Schreibweise je Art.
+    anwendungsfall: AF-03
+    akzeptanz:
+      - gegeben: ein Taxon mit einem gültigen Namen
+        wenn: die Fachredaktion einen zweiten gültigen Namen speichern will
+        dann: lehnt die Referenzdatenbank ab und bietet an, ihn als Synonym anzulegen
+  - kennung: RD-002
+    teilsystem: RD
+    typ: funktional
+    text: Die Referenzdatenbank muss zu jedem [Synonym] auf den zugehörigen [gültiger Name|gültigen Namen] verweisen.
+    prioritaet: Muss
+    status: Freigegeben
+    fachprozess: FP-05
+    quelle: Q-02
+    begruendung: Ohne Verweis findet weder die Prüfung noch die Artensuche den Schutzstatus.
+    anwendungsfall: AF-03
+    akzeptanz:
+      - gegeben: ein Synonym ohne Verweis
+        wenn: die Fachredaktion es speichern will
+        dann: verlangt die Referenzdatenbank die Angabe des gültigen Namens
+  - kennung: RD-003
+    teilsystem: RD
+    typ: funktional
+    text: Die Referenzdatenbank muss den [Schutzstatus] eines [Taxon|Taxons] mit Gültigkeitsbeginn und Gültigkeitsende historisch führen.
+    prioritaet: Muss
+    status: Freigegeben
+    fachprozess: FP-06
+    quelle: Q-05
+    begruendung: Die Prüfung braucht den Stand zum Eingangsdatum eines Antrags (siehe GV-004).
+    anwendungsfall: AF-07
+    akzeptanz:
+      - gegeben: ein Taxon, das am 01.03.2026 von Anhang B nach Anhang A gewechselt ist
+        wenn: der Schutzstatus zum 15.02.2026 abgefragt wird
+        dann: liefert die Referenzdatenbank Anhang B mit Gültigkeitsende 28.02.2026
+  - kennung: RD-004
+    teilsystem: RD
+    typ: funktional
+    text: Die Referenzdatenbank muss für jedes [Taxon] den [CITES-Anhang] und den [EU-Anhang] getrennt speichern.
+    prioritaet: Muss
+    status: Abgestimmt
+    fachprozess: FP-06
+    quelle: Q-04
+    begruendung: Beide Einstufungen ändern sich unabhängig voneinander und haben unterschiedliche Folgen.
+    anwendungsfall: AF-07
+    akzeptanz:
+      - gegeben: ein Taxon in CITES-Anhang II und EU-Anhang B
+        wenn: nur der EU-Anhang auf A geändert wird
+        dann: bleibt der CITES-Anhang II unverändert gespeichert
+  - kennung: RD-005
+    teilsystem: RD
+    typ: funktional
+    text: Die Referenzdatenbank soll eine Änderung der Anhänge aus einer Tabellendatei einlesen und vor der Übernahme jede Abweichung zum Bestand anzeigen.
+    prioritaet: Soll
+    status: In Abstimmung
+    fachprozess: FP-06
+    quelle: Q-02
+    begruendung: Änderungen der Anhänge betreffen oft hunderte Arten; Einzelpflege ist fehleranfällig.
+    anwendungsfall: AF-07
+    akzeptanz:
+      - gegeben: eine Tabellendatei mit 120 Arten, davon 7 mit geändertem Anhang
+        wenn: die Fachredaktion die Datei einliest
+        dann: zeigt die Referenzdatenbank genau diese 7 Abweichungen vor der Übernahme
+  - kennung: RD-006
+    teilsystem: RD
+    typ: funktional
+    text: Die Referenzdatenbank muss das Löschen eines [Taxon|Taxons] verhindern, auf das ein [Vorgang] verweist.
+    prioritaet: Muss
+    status: Freigegeben
+    fachprozess: FP-05
+    quelle: Q-03
+    begruendung: Abgeschlossene Vorgänge müssen ihren Bezug zur Art behalten.
+    anwendungsfall: AF-03
+    akzeptanz:
+      - gegeben: ein Taxon, auf das ein Vorgang verweist
+        wenn: die Fachredaktion es löschen will
+        dann: lehnt die Referenzdatenbank ab und nennt die Zahl der verweisenden Vorgänge
+  - kennung: RD-007
+    teilsystem: RD
+    typ: funktional
+    text: Die Referenzdatenbank soll eine Änderung an einem [Taxon] erst nach Freigabe durch eine zweite Person der Fachredaktion veröffentlichen.
+    prioritaet: Soll
+    status: In Abstimmung
+    fachprozess: FP-05
+    quelle: Q-02
+    begruendung: Vier-Augen-Prinzip für Daten, die öffentlich angezeigt werden.
+    anwendungsfall: AF-03
+    akzeptanz:
+      - gegeben: eine gespeicherte Änderung an einem Taxon
+        wenn: dieselbe Person sie veröffentlichen will
+        dann: lehnt die Referenzdatenbank ab und verlangt die Freigabe durch eine zweite Person
+  - kennung: RD-008
+    teilsystem: RD
+    typ: nicht-funktional
+    text: Die Referenzdatenbank muss Abfragen des Portals innerhalb der vereinbarten Antwortzeit beantworten.
+    prioritaet: Muss
+    status: Abgestimmt
+    fachprozess: FP-07
+    quelle: Q-08
+    begruendung: Die Antwortzeit des Portals hängt direkt an der Referenzdatenbank.
+    anwendungsfall: AF-04
+    messgroesse:
+      groesse: Antwortzeit je Abfrage
+      wert: "≤ 500"
+      einheit: ms
+      messverfahren: Lasttest mit 20 Abfragen je Sekunde über 10 Minuten, 95. Perzentil
+    akzeptanz:
+      - gegeben: ein Lasttest mit 20 Abfragen je Sekunde über 10 Minuten
+        wenn: das 95. Perzentil der Antwortzeit ausgewertet wird
+        dann: liegt es bei höchstens 500 ms
+  - kennung: RD-009
+    teilsystem: RD
+    typ: funktional
+    text: Die Referenzdatenbank kann zu jedem [Taxon] einen deutschen Trivialnamen speichern.
+    prioritaet: Kann
+    status: Entwurf
+    fachprozess: FP-05
+    quelle: Q-02
+    begruendung: Viele Anfragen aus der Öffentlichkeit nennen nur den deutschen Namen.
+    anwendungsfall: AF-03
+    akzeptanz:
+      - gegeben: ein Taxon ohne deutschen Namen
+        wenn: die Fachredaktion „Graupapagei“ einträgt
+        dann: ist der Name gespeichert und in der Artensuche auffindbar
+
+  # ---------------------------------------------------------------- Öffentliches Portal
+  - kennung: PO-001
+    teilsystem: PO
+    typ: funktional
+    text: Das Portal muss die Suche nach einer Art über den wissenschaftlichen Namen, ein [Synonym] oder den deutschen Trivialnamen anbieten.
+    prioritaet: Muss
+    status: Freigegeben
+    fachprozess: FP-07
+    quelle: Q-02
+    begruendung: Die Öffentlichkeit kennt meist nicht den gültigen wissenschaftlichen Namen.
+    anwendungsfall: AF-04
+    akzeptanz:
+      - gegeben: eine Art mit wissenschaftlichem Namen, einem Synonym und einem deutschen Namen
+        wenn: eine Person nach einem der drei Namen sucht
+        dann: erscheint in allen drei Fällen dieselbe Art als Treffer
+  - kennung: PO-002
+    teilsystem: PO
+    typ: funktional
+    text: Das Portal muss zu jeder gefundenen Art den aktuellen [Schutzstatus] mit [CITES-Anhang], [EU-Anhang] und Gültigkeitsbeginn anzeigen.
+    prioritaet: Muss
+    status: Freigegeben
+    fachprozess: FP-07
+    quelle: Q-05
+    begruendung: Das ist die häufigste Frage an die Behörde und soll ohne Anruf beantwortet werden.
+    anwendungsfall: AF-04
+    abhaengig_von: [RD-003, RD-004]
+    akzeptanz:
+      - gegeben: eine Art in CITES-Anhang II und EU-Anhang B seit 01.03.2026
+        wenn: eine Person die Art aufruft
+        dann: zeigt das Portal „CITES II, EU B, gültig seit 01.03.2026“
+  - kennung: PO-003
+    teilsystem: PO
+    typ: funktional
+    text: Das Portal muss bei einem Treffer über ein [Synonym] den [gültiger Name|gültigen Namen] mit einem Hinweis auf das Synonym anzeigen.
+    prioritaet: Muss
+    status: Abgestimmt
+    fachprozess: FP-07
+    quelle: Q-02
+    begruendung: Sonst halten Suchende einen veralteten Namen für den gültigen.
+    anwendungsfall: AF-04
+    abhaengig_von: [RD-002]
+    akzeptanz:
+      - gegeben: ein Synonym in der Referenzliste
+        wenn: eine Person danach sucht
+        dann: zeigt das Portal den gültigen Namen und den Satz „gesucht als Synonym …“
+  - kennung: PO-004
+    teilsystem: PO
+    typ: funktional
+    text: Das Portal soll auf jeder Ergebnisseite das Datum der letzten Änderung der Referenzdaten anzeigen.
+    prioritaet: Soll
+    status: Abgestimmt
+    fachprozess: FP-07
+    quelle: Q-02
+    begruendung: Nutzende sollen erkennen, auf welchem Stand die Auskunft beruht.
+    anwendungsfall: AF-04
+    akzeptanz:
+      - gegeben: eine Änderung der Referenzdaten am 05.12.2026
+        wenn: eine Person danach eine Ergebnisseite aufruft
+        dann: "steht dort „Stand der Daten: 05.12.2026“"
+  - kennung: PO-005
+    teilsystem: PO
+    typ: funktional
+    text: Das Portal muss einen [Antrag] auf [Einfuhrgenehmigung] als Online-Formular mit denselben Pflichtfeldern wie die Erfassung im Fachverfahren annehmen.
+    prioritaet: Muss
+    status: In Abstimmung
+    fachprozess: FP-08
+    quelle: Q-01
+    begruendung: Online-Anträge sollen ohne erneute Erfassung in den Vorgang übergehen.
+    anwendungsfall: AF-05
+    abhaengig_von: [GV-002, GV-003]
+    akzeptanz:
+      - gegeben: ein Online-Antrag ohne Herkunftscode
+        wenn: die antragstellende Person absenden will
+        dann: weist das Portal auf das fehlende Pflichtfeld hin und sendet nicht ab
+  - kennung: PO-006
+    teilsystem: PO
+    typ: funktional
+    text: Das Portal muss nach dem Absenden eines [Antrag|Antrags] eine Eingangsbestätigung mit der Vorgangsnummer anzeigen.
+    prioritaet: Muss
+    status: Entwurf
+    fachprozess: FP-08
+    quelle: Q-01
+    begruendung: Antragstellende brauchen die Nummer für Rückfragen.
+    anwendungsfall: AF-05
+    abhaengig_von: [GV-001]
+    akzeptanz:
+      - gegeben: ein vollständig ausgefüllter Online-Antrag
+        wenn: die antragstellende Person ihn absendet
+        dann: zeigt das Portal eine Bestätigung mit einer Vorgangsnummer im Format JJJJ-NNNNNN
+  - kennung: PO-007
+    teilsystem: PO
+    typ: nicht-funktional
+    text: Das Portal muss Suchergebnisse innerhalb der vereinbarten Antwortzeit anzeigen.
+    prioritaet: Muss
+    status: Abgestimmt
+    fachprozess: FP-07
+    quelle: Q-08
+    begruendung: Die Artensuche ist die meistgenutzte Seite des Portals.
+    anwendungsfall: AF-04
+    abhaengig_von: [RD-008]
+    messgroesse:
+      groesse: Antwortzeit vom Absenden der Suche bis zur Ergebnisliste
+      wert: "≤ 2"
+      einheit: s
+      messverfahren: Lasttest mit 50 gleichzeitigen Nutzenden über 15 Minuten, 95. Perzentil
+    akzeptanz:
+      - gegeben: ein Lasttest mit 50 gleichzeitigen Nutzenden über 15 Minuten
+        wenn: das 95. Perzentil der Antwortzeit ausgewertet wird
+        dann: liegt es bei höchstens 2 s
+  - kennung: PO-008
+    teilsystem: PO
+    typ: nicht-funktional
+    text: Das Portal muss alle Seiten und Formulare barrierefrei nach BITV 2.0 bereitstellen.
+    prioritaet: Muss
+    status: Freigegeben
+    fachprozess: FP-08
+    quelle: Q-06
+    begruendung: Gesetzliche Pflicht für öffentliche Stellen.
+    anwendungsfall: AF-05
+    messgroesse:
+      groesse: Verstöße gegen WCAG 2.1, Stufen A und AA
+      wert: "0"
+      einheit: Verstöße
+      messverfahren: automatische Prüfung aller Seiten und manuelle Prüfung aller Formularschritte
+    akzeptanz:
+      - gegeben: alle Seiten und Formularschritte des Portals
+        wenn: die automatische und die manuelle Prüfung durchlaufen sind
+        dann: ist kein Verstoß der Stufen A und AA offen
+  - kennung: PO-009
+    teilsystem: PO
+    typ: funktional
+    text: Das Portal kann die Ergebnisliste einer Artensuche als CSV-Datei zum Herunterladen anbieten.
+    prioritaet: Kann
+    status: Entwurf
+    fachprozess: FP-07
+    quelle: Q-02
+    begruendung: Händler und Zoos fragen regelmäßig nach Listen für ihren Bestand.
+    anwendungsfall: AF-04
+    akzeptanz:
+      - gegeben: eine Artensuche mit 12 Treffern
+        wenn: eine Person „CSV herunterladen“ wählt
+        dann: enthält die Datei 12 Zeilen mit Name und Schutzstatus

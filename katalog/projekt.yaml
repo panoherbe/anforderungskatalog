@@ -1,0 +1,85 @@
+# Projektangaben für die Muster-Dokumente (Statusbericht, Änderungsantrag). ERFUNDENE Daten.
+# Personen erscheinen nur als Rolle.
+
+projekt: Anforderungsanalyse Genehmigungsverfahren (erfundenes Beispiel)
+berichtszeitraum: 24.11.2026 bis 09.12.2026
+berichtsstand: "2026-12-09"
+
+offene_punkte:
+  - kennung: OP-01
+    thema: Welche Pflichtprüfungen gelten je Zweckcode?
+    anforderungen: [GV-006, GV-007]
+    zustaendig: Fachbereich
+    faellig: "2026-12-16"
+  - kennung: OP-02
+    thema: Format der Tabellendatei für Änderungen der Anhänge festlegen
+    anforderungen: [RD-005]
+    zustaendig: Fachredaktion
+    faellig: "2026-12-18"
+  - kennung: OP-03
+    thema: Wer gibt Änderungen an Taxa frei, wenn nur eine Person der Fachredaktion anwesend ist?
+    anforderungen: [RD-007]
+    zustaendig: Fachbereich
+    faellig: "2027-01-08"
+
+# Wahrscheinlichkeit und Auswirkung je 1 (gering) bis 3 (hoch); Risikowert = Produkt.
+risiken:
+  - kennung: R-01
+    beschreibung: Fachbereich und IT-Betrieb einigen sich nicht rechtzeitig auf die Antwortzeiten.
+    wahrscheinlichkeit: 2
+    auswirkung: 2
+    massnahme: Messwerte des Altverfahrens als Ausgangspunkt vorlegen; Entscheidung im Lenkungskreis.
+    anforderungen: [RD-008, PO-007]
+  - kennung: R-02
+    beschreibung: Die Anhänge ändern sich während der Analyse; Anforderungen zum Schutzstatus müssen nachgezogen werden.
+    wahrscheinlichkeit: 3
+    auswirkung: 2
+    massnahme: Änderungen über Änderungsantrag mit Rückverfolgbarkeit erfassen (siehe AA-01).
+    anforderungen: [RD-003, RD-004, PO-002]
+  - kennung: R-03
+    beschreibung: Workshop-Teilnehmende aus der Sachbearbeitung sind in der Antragsspitze im Januar nicht verfügbar.
+    wahrscheinlichkeit: 2
+    auswirkung: 3
+    massnahme: Termine für Januar jetzt festlegen; offene Fragen schriftlich vorab senden.
+    anforderungen: []
+  - kennung: R-04
+    beschreibung: Die Anforderungen des Altverfahrens sind teilweise nicht mehr gültig.
+    wahrscheinlichkeit: 1
+    auswirkung: 2
+    massnahme: Jede Bestandsanforderung im Workshop bestätigen lassen, bevor sie freigegeben wird.
+    anforderungen: [GV-008, RD-006]
+
+entscheidungsbedarf:
+  - kennung: E-01
+    frage: Soll der Online-Antrag (PO-005) schon in der ersten Ausbaustufe kommen?
+    optionen: "a) erste Ausbaustufe, b) zweite Ausbaustufe nach Einführung des Fachverfahrens"
+    empfehlung: b), weil der Online-Antrag auf den Pflichtfeldern des Fachverfahrens aufbaut (GV-002, GV-003).
+    gremium: Lenkungskreis
+    bis: "2026-12-16"
+  - kennung: E-02
+    frage: Wird der deutsche Trivialname (RD-009) von „Kann“ auf „Soll“ angehoben?
+    optionen: "a) ja, b) nein"
+    empfehlung: a), weil die Artensuche im Portal (PO-001) den deutschen Namen braucht.
+    gremium: Fachbereich
+    bis: "2027-01-08"
+
+# Änderungsantrag nach Freigabe. Die betroffenen Anforderungen werden NICHT von Hand eingetragen, sondern aus der
+# Rückverfolgbarkeit berechnet: alle Anforderungen der genannten Fachprozesse und Glossarbegriffe, die ausdrücklich
+# genannten, und alle, die davon abhängen.
+aenderungsantraege:
+  - kennung: AA-01
+    titel: Schutzstatus zusätzlich mit Fundstelle der Rechtsgrundlage führen
+    datum: "2026-12-09"
+    antragsteller: Fachredaktion
+    anlass: >-
+      Im Workshop „Referenzdaten“ wurde nach der Freigabe festgestellt, dass für Widerspruchsverfahren zu jedem
+      Schutzstatus die Fundstelle der geänderten Anhangsfassung nachgewiesen werden muss.
+    aenderung: >-
+      Der Schutzstatus wird um das Feld „Fundstelle“ ergänzt (Amtsblatt und Datum der Anhangsfassung). Prüfung und
+      Portal zeigen die Fundstelle mit an.
+    ausloeser:
+      fachprozesse: [FP-06]
+      begriffe: [Schutzstatus]
+      anforderungen: []
+    aufwand: 3 Personentage Analyse und Abstimmung, Umsetzung nach Schätzung des Auftragnehmers
+    empfehlung: Annehmen; ohne Fundstelle ist die Auskunft im Widerspruchsverfahren nicht belegbar.

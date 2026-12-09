@@ -1,0 +1,141 @@
+# Kleiner Beispielkatalog mit ABSICHTLICH eingebauten Fehlern. ERFUNDENE Daten.
+# Die Prüfung muss genau diese fünf Fehler finden, nicht mehr und nicht weniger (tests/test_regeln.py):
+#   FEHLER 1  GV-002 ist doppelt vergeben                         → R01 Kennung eindeutig
+#   FEHLER 2  GV-003 hat keine Quelle                              → R03 Pflichtfelder
+#   FEHLER 3  GV-004 sagt „schnell“ und „benutzerfreundlich“       → R06 Vage Wörter ohne Maß
+#   FEHLER 4  GV-005 verwendet einen Begriff, der nicht im Glossar steht → R07 Glossar
+#   FEHLER 5  FP-03 hat keine einzige Anforderung                  → R09 Rückverfolgbarkeit
+
+titel: Beispielkatalog mit eingebauten Fehlern
+hinweis: Erfundenes Beispiel mit fünf absichtlich eingebauten Fehlern, um die Prüfung vorzuführen.
+stand: "2026-12-09"
+version: "0.3"
+
+teilsysteme:
+  - kennung: GV
+    name: Fachverfahren Genehmigung
+    beschreibung: Erfassen, Prüfen und Bescheiden von Ein- und Ausfuhranträgen.
+
+fachprozesse:
+  - kennung: FP-01
+    name: Antrag erfassen
+    teilsystem: GV
+    rolle: Sachbearbeitung
+  - kennung: FP-02
+    name: Antrag fachlich prüfen
+    teilsystem: GV
+    rolle: Sachbearbeitung
+  - kennung: FP-03          # FEHLER 5: keine Anforderung verweist auf diesen Fachprozess
+    name: Genehmigung erteilen oder versagen
+    teilsystem: GV
+    rolle: Sachbearbeitung
+
+quellen:
+  - kennung: Q-01
+    art: Workshop-Protokoll
+    titel: Workshop „Antragsbearbeitung“ (erfunden)
+    datum: "2026-10-14"
+  - kennung: Q-04
+    art: Gesetz allgemein
+    titel: Washingtoner Artenschutzübereinkommen (CITES) mit den Anhängen I bis III
+    datum: ""
+
+glossar:
+  - begriff: Antrag
+    definition: Ersuchen um eine Ein- oder Ausfuhrgenehmigung.
+  - begriff: Vorgang
+    definition: Die Akte zu einem Antrag im Fachverfahren.
+  - begriff: Herkunftscode
+    definition: Einbuchstabiger Code für die Herkunft eines Exemplars.
+  - begriff: Zweckcode
+    definition: Einbuchstabiger Code für den Zweck des Vorhabens.
+
+anwendungsfaelle:
+  - kennung: AF-01
+    name: Einfuhrantrag erfassen
+    prototyp: Klickprototyp, Maske „Neuer Antrag“
+
+anforderungen:
+  - kennung: GV-001
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss für jeden [Antrag] einen [Vorgang] mit einer eindeutigen Vorgangsnummer anlegen.
+    prioritaet: Muss
+    status: Abgestimmt
+    fachprozess: FP-01
+    quelle: Q-01
+    begruendung: Vorgangsnummern werden heute von Hand vergeben.
+    anwendungsfall: AF-01
+    akzeptanz:
+      - gegeben: ein neu erfasster Antrag
+        wenn: die Sachbearbeitung ihn speichert
+        dann: erhält der Vorgang eine Nummer, die kein anderer Vorgang trägt
+  - kennung: GV-002
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss für jede Art im [Antrag] einen [Herkunftscode] verlangen.
+    prioritaet: Muss
+    status: Abgestimmt
+    fachprozess: FP-01
+    quelle: Q-04
+    begruendung: Pflichtangabe jeder Genehmigung.
+    anwendungsfall: AF-01
+    akzeptanz:
+      - gegeben: ein Antrag ohne Herkunftscode
+        wenn: die Sachbearbeitung speichern will
+        dann: weist das System das Speichern ab
+  - kennung: GV-002          # FEHLER 1: Kennung doppelt vergeben
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss für jede Art im [Antrag] einen [Zweckcode] verlangen.
+    prioritaet: Muss
+    status: Entwurf
+    fachprozess: FP-01
+    quelle: Q-04
+    begruendung: Pflichtangabe jeder Genehmigung.
+    anwendungsfall: AF-01
+    akzeptanz:
+      - gegeben: ein Antrag ohne Zweckcode
+        wenn: die Sachbearbeitung speichern will
+        dann: weist das System das Speichern ab
+  - kennung: GV-003          # FEHLER 2: Quelle fehlt
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss jede Änderung an einem [Vorgang] mit Zeitpunkt und Person speichern.
+    prioritaet: Muss
+    status: Entwurf
+    fachprozess: FP-02
+    begruendung: Nachvollziehbarkeit bei Widerspruch.
+    anwendungsfall: AF-01
+    akzeptanz:
+      - gegeben: eine Änderung an einem Vorgang
+        wenn: die Fachaufsicht das Protokoll öffnet
+        dann: steht dort die Änderung mit Zeitpunkt und Person
+  - kennung: GV-004          # FEHLER 3: vage Wörter ohne Maß
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss den [Antrag] schnell und benutzerfreundlich anzeigen.
+    prioritaet: Muss
+    status: Entwurf
+    fachprozess: FP-02
+    quelle: Q-01
+    begruendung: Wunsch aus dem Workshop.
+    anwendungsfall: AF-01
+    akzeptanz:
+      - gegeben: ein gespeicherter Antrag
+        wenn: die Sachbearbeitung ihn öffnet
+        dann: wird er angezeigt
+  - kennung: GV-005          # FEHLER 4: „Vorerwerbsbescheinigung“ steht nicht im Glossar
+    teilsystem: GV
+    typ: funktional
+    text: Das System muss zu jedem [Antrag] eine [Vorerwerbsbescheinigung] als Anlage annehmen.
+    prioritaet: Muss
+    status: Entwurf
+    fachprozess: FP-02
+    quelle: Q-01
+    begruendung: Bei Altbeständen wird der Erwerb vor der Unterschutzstellung nachgewiesen.
+    anwendungsfall: AF-01
+    akzeptanz:
+      - gegeben: ein Antrag zu einem Altbestand
+        wenn: die Sachbearbeitung eine Anlage hochlädt
+        dann: ist die Anlage dem Antrag zugeordnet
